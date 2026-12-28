@@ -166,11 +166,37 @@
   @media(max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
   @media(max-width:560px){.portfolio-grid{grid-template-columns:1fr;}.portfolio-art{min-height:220px;}}
 
-  #avaliacoes .wrap{text-align:center;}
-  .google-review-notice{max-width:620px;margin-bottom:24px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 10px 26px rgba(21,69,119,.06);}
-  .google-cta{display:inline-flex;align-items:center;gap:10px;}
+  .google-reviews-section{position:relative;isolation:isolate;overflow:hidden;background:#0a142c;color:#fff;}
+  .google-reviews-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:42px 42px;}
+  .google-reviews-section::after{content:"";position:absolute;z-index:0;top:20%;right:8%;width:230px;height:430px;pointer-events:none;background:rgba(255,255,255,.035);clip-path:polygon(100% 0,82% 48%,100% 48%,0 100%,39% 53%,20% 53%);}
+  #avaliacoes .wrap{position:relative;z-index:1;text-align:center;}
+  .google-reviews-kicker{color:#ffb52e;letter-spacing:.16em;}
+  .google-reviews-section h2{color:#fff;}
+  .google-reviews-section h2 span{color:#ffb52e;}
+  .google-reviews-sub{max-width:720px;margin:0 auto 34px;color:#a7b1c5;font-size:15px;}
+  .google-review-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;max-width:780px;margin:0 auto 30px;padding:20px 16px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(7,16,38,.78);box-shadow:0 16px 36px rgba(0,0,0,.16);}
+  .google-review-summary-item{display:grid;gap:2px;padding:2px 14px;border-right:1px solid rgba(255,255,255,.12);}
+  .google-review-summary-item:last-child{border-right:0;}
+  .google-review-summary-item strong{color:#ffb52e;font:700 21px 'Rajdhani',sans-serif;}
+  .google-review-summary-item span{color:#9da8bd;font-size:12px;}
+  .google-review-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;}
+  .google-review-card{display:flex;flex-direction:column;min-height:205px;padding:21px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(24,35,62,.92);box-shadow:0 12px 28px rgba(0,0,0,.14);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;}
+  .google-review-card:hover{transform:translateY(-4px);border-color:rgba(255,181,46,.4);box-shadow:0 18px 34px rgba(0,0,0,.2);}
+  .google-review-card-heading{display:flex;align-items:center;gap:12px;}
+  .google-review-mark,.google-review-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:#101c37;color:#ffb52e;}
+  .google-review-mark{border:0;background:#fff;color:#4285f4;font:700 24px Arial,sans-serif;}
+  .google-review-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .google-review-card-heading h3{margin:0;color:#fff;font:600 17px 'Rajdhani',sans-serif;}
+  .google-review-card-heading div span{color:#9da8bd;font-size:11px;}
+  .google-review-card p{margin:18px 0 0;color:#aab4c7;font-size:13px;}
+  .google-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding:10px 13px;border:1px solid rgba(255,181,46,.28);border-radius:999px;background:rgba(255,181,46,.08);color:#ffbf4d;font-size:12px;font-weight:700;transition:background .2s ease,color .2s ease,transform .2s ease,border-color .2s ease;}
+  .google-cta:hover{transform:translateY(-2px);border-color:#ffb52e;background:#ffb52e;color:#121a2d;}
+  .google-cta span{font-size:16px;transition:transform .2s ease;}
   .google-cta:hover span{transform:translate(3px,-3px);}
-  .google-cta span{transition:transform .2s ease;}
+  .google-cta:focus-visible{outline:3px solid rgba(255,181,46,.45);outline-offset:3px;}
+  @media(max-width:900px){.google-review-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:760px){.google-review-summary{grid-template-columns:1fr;max-width:460px;padding:8px 18px;}.google-review-summary-item{padding:12px 6px;border-right:0;border-bottom:1px solid rgba(255,255,255,.12);}.google-review-summary-item:last-child{border-bottom:0;}}
+  @media(max-width:560px){.google-review-cards{grid-template-columns:1fr;}.google-review-card{min-height:0;}.google-reviews-section::after{right:-90px;}}
 
   /* orcamento / steps */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
@@ -224,12 +250,57 @@
   .form-submit{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;cursor:pointer;font:600 14px 'Inter',sans-serif;}
   .form-feedback{margin:0;color:var(--blue-deep);font-size:13px;min-height:1em;}
   .form-feedback a{color:var(--blue-deep);font-weight:700;text-decoration:underline;}
+  .emergency-section{background:linear-gradient(145deg,#eaf4ff 0%,#f7faff 62%,#fff 100%);}
+  .emergency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px;margin:0 auto;}
+  .emergency-card{display:flex;flex-direction:column;gap:22px;min-height:286px;padding:28px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(21,69,119,.08);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+  .emergency-card:hover{transform:translateY(-4px);border-color:rgba(22,130,237,.45);box-shadow:0 18px 38px rgba(21,69,119,.13);}
+  .emergency-card-heading{display:flex;align-items:center;gap:15px;}
+  .emergency-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#eaf4ff;color:var(--blue-deep);}
+  .emergency-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .emergency-icon-after-hours{background:#eef0ff;color:#4a56a3;}
+  .emergency-card-heading h3{margin:0 0 4px;color:#12365d;font:600 20px 'Rajdhani',sans-serif;}
+  .emergency-card-heading p{margin:0;color:var(--steel-dim);font-size:13px;}
+  .emergency-price{display:grid;gap:2px;padding-top:18px;border-top:1px solid var(--line);}
+  .emergency-price span{color:var(--steel-dim);font-size:13px;}
+  .emergency-price strong{color:var(--blue-deep);font:700 30px 'Rajdhani',sans-serif;line-height:1.15;}
+  .emergency-price-quote{align-content:center;min-height:64px;}
+  .emergency-price-quote strong{font-size:25px;}
+  .emergency-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:12px 16px;border:1px solid rgba(22,130,237,.18);border-radius:999px;background:linear-gradient(145deg,#1682ed,#0759b3);color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 18px rgba(7,89,179,.18);transition:transform .2s ease,background .2s ease,box-shadow .2s ease;}
+  .emergency-cta:hover{transform:translateY(-2px);background:linear-gradient(145deg,#0b6bcc,#06498f);box-shadow:0 11px 22px rgba(7,89,179,.24);}
+  .emergency-cta:active{transform:translateY(1px) scale(.99);}
+  .emergency-cta:focus-visible{outline:3px solid rgba(22,130,237,.4);outline-offset:3px;}
+  .emergency-cta span{font-size:17px;transition:transform .2s ease;}
+  .emergency-cta:hover span{transform:translate(3px,-3px);}
+  .quote-info-section{background:#fff;}
+  .quote-info-section .section-sub strong{color:var(--blue-deep);}
+  .quote-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px;}
+  .quote-benefit{padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(21,69,119,.06);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+  .quote-benefit:hover{transform:translateY(-4px);border-color:rgba(22,130,237,.4);box-shadow:0 16px 32px rgba(21,69,119,.1);}
+  .quote-benefit-marker{display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border-radius:10px;background:#eaf4ff;color:var(--blue-deep);font:700 14px 'Rajdhani',sans-serif;}
+  .quote-benefit h3{margin:0 0 6px;color:#12365d;font:600 19px 'Rajdhani',sans-serif;}
+  .quote-benefit p{margin:0;color:var(--steel-dim);font-size:13px;}
+  .visit-price-panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:18px;max-width:900px;margin:0 auto;padding:26px 30px;border:1px solid rgba(22,130,237,.22);border-radius:18px;background:linear-gradient(135deg,#f1f7ff,#eaf4ff);box-shadow:0 12px 30px rgba(21,69,119,.07);}
+  .visit-price-main h3{margin:0 0 3px;color:#12365d;font:600 20px 'Rajdhani',sans-serif;}
+  .visit-price-main strong{display:block;color:var(--blue-deep);font:700 34px 'Rajdhani',sans-serif;line-height:1.15;}
+  .visit-price-main p{margin:5px 0 0;color:var(--steel-dim);font-size:13px;}
+  .visit-price-after-hours{padding:15px 17px;border:1px solid rgba(11,67,128,.1);border-radius:12px;background:rgba(255,255,255,.78);}
+  .visit-price-after-hours h4{margin:0 0 4px;color:#12365d;font-size:14px;}
+  .visit-price-after-hours p{margin:0;color:var(--steel-dim);font-size:13px;}
+  .visit-price-note{grid-column:1/-1;margin:0;color:var(--steel-dim);font-size:12px;}
+  .visit-price-cta{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 18px;border:1px solid transparent;border-radius:999px;background:linear-gradient(145deg,#1682ed,#0759b3);color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 18px rgba(7,89,179,.18);transition:transform .2s ease,background .2s ease,box-shadow .2s ease;}
+  .visit-price-cta:hover{transform:translateY(-2px);background:linear-gradient(145deg,#0b6bcc,#06498f);box-shadow:0 11px 22px rgba(7,89,179,.24);}
+  .visit-price-cta:active{transform:translateY(1px) scale(.99);}
+  .visit-price-cta:focus-visible{outline:3px solid rgba(22,130,237,.4);outline-offset:3px;}
+  .visit-price-cta span{font-size:17px;transition:transform .2s ease;}
+  .visit-price-cta:hover span{transform:translate(3px,-3px);}
   .credential-disclosure{max-width:1092px;margin:0 auto 62px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(21,69,119,.04);}
   .credential-disclosure summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;color:#12365d;font-weight:600;cursor:pointer;list-style:none;}
   .credential-disclosure summary::-webkit-details-marker{display:none;}
   .credential-disclosure summary b{padding-left:8px;color:var(--blue);font-size:20px;}
   .credential-content{padding:0 22px 18px;color:var(--steel-dim);font-size:13px;}
   .credential-content p{margin:0;}
+  @media(max-width:760px){.quote-benefits{grid-template-columns:1fr;}}
+  @media(max-width:640px){.emergency-grid{grid-template-columns:1fr;}.emergency-card{min-height:0;padding:22px;}.visit-price-panel{grid-template-columns:1fr;padding:22px;}.visit-price-note,.visit-price-cta{grid-column:1;}}
   @media(max-width:860px){.budget-grid{grid-template-columns:1fr;gap:18px;}.budget-steps{grid-template-columns:repeat(3,1fr);gap:16px;}}
   @media(max-width:640px){.budget-steps{grid-template-columns:1fr;}.budget-form{grid-template-columns:1fr;padding:20px;}.form-field-wide,.form-disclaimer,.form-submit,.form-feedback{grid-column:1;}.credential-disclosure{margin:0 18px 42px;}.credential-disclosure summary{align-items:flex-start;flex-direction:column;}}
 
