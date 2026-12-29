@@ -190,6 +190,54 @@ if (budgetForm && formFeedback) {
 const currentYear = document.querySelector("#current-year");
 if (currentYear) currentYear.textContent = String(new Date().getFullYear());
 
+const reviewCarousel = document.querySelector(".google-review-carousel");
+if (reviewCarousel) {
+  const slides = Array.from(reviewCarousel.querySelectorAll(".google-review-slide"));
+  const dots = Array.from(reviewCarousel.querySelectorAll(".google-review-dots button"));
+  const previousButton = reviewCarousel.querySelector(".google-review-prev");
+  const nextButton = reviewCarousel.querySelector(".google-review-next");
+  let activeReview = 0;
+  let reviewTimer;
+
+  const showReview = (index) => {
+    if (!slides.length) return;
+    activeReview = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      slide.hidden = slideIndex !== activeReview;
+    });
+    dots.forEach((dot, dotIndex) => {
+      const isActive = dotIndex === activeReview;
+      dot.classList.toggle("active", isActive);
+      dot.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+  };
+
+  const startReviewTimer = () => {
+    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    window.clearInterval(reviewTimer);
+    reviewTimer = window.setInterval(() => showReview(activeReview + 1), 6000);
+  };
+
+  previousButton?.addEventListener("click", () => {
+    showReview(activeReview - 1);
+    startReviewTimer();
+  });
+  nextButton?.addEventListener("click", () => {
+    showReview(activeReview + 1);
+    startReviewTimer();
+  });
+  dots.forEach((dot, dotIndex) => dot.addEventListener("click", () => {
+    showReview(dotIndex);
+    startReviewTimer();
+  }));
+
+  if (slides.length < 2) {
+    reviewCarousel.querySelector(".google-review-controls")?.setAttribute("hidden", "");
+  }
+  showReview(0);
+  startReviewTimer();
+}
+
 const revealElements = document.querySelectorAll(".reveal");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const heroVideo = document.querySelector("#hero-video");

@@ -180,6 +180,18 @@
   .google-review-summary-item strong{color:#ffb52e;font:700 21px 'Rajdhani',sans-serif;}
   .google-review-summary-item span{color:#9da8bd;font-size:12px;}
   .google-review-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;}
+  .google-review-carousel{position:relative;max-width:760px;margin:0 auto;text-align:left;}
+  .google-review-track{overflow:hidden;border-radius:18px;}
+  .google-review-slide{display:block;color:inherit;text-decoration:none;}
+  .google-review-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#ffb52e;color:#121a2d;font:700 18px 'Rajdhani',sans-serif;}
+  .google-review-stars{display:block;color:#ffb52e;font-size:14px;letter-spacing:2px;line-height:1.2;}
+  .google-review-source{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:#ffbf4d;font-size:12px;font-weight:700;}
+  .google-review-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px;}
+  .google-review-prev,.google-review-next{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(24,35,62,.92);color:#fff;font-size:24px;line-height:1;cursor:pointer;}
+  .google-review-prev:hover,.google-review-next:hover{border-color:#ffb52e;color:#ffb52e;}
+  .google-review-dots{display:flex;gap:7px;}
+  .google-review-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;}
+  .google-review-dots button.active{background:#ffb52e;}
   .google-review-card{display:flex;flex-direction:column;min-height:205px;padding:21px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(24,35,62,.92);box-shadow:0 12px 28px rgba(0,0,0,.14);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;}
   .google-review-card:hover{transform:translateY(-4px);border-color:rgba(255,181,46,.4);box-shadow:0 18px 34px rgba(0,0,0,.2);}
   .google-review-card-heading{display:flex;align-items:center;gap:12px;}
