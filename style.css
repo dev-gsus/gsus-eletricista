@@ -299,6 +299,7 @@
   .credential-disclosure summary b{padding-left:8px;color:var(--blue);font-size:20px;}
   .credential-content{padding:0 22px 18px;color:var(--steel-dim);font-size:13px;}
   .credential-content p{margin:0;}
+  .credential-content .credential-certificate{margin-top:12px;}
   @media(max-width:760px){.quote-benefits{grid-template-columns:1fr;}}
   @media(max-width:640px){.emergency-grid{grid-template-columns:1fr;}.emergency-card{min-height:0;padding:22px;}.visit-price-panel{grid-template-columns:1fr;padding:22px;}.visit-price-note,.visit-price-cta{grid-column:1;}}
   @media(max-width:860px){.budget-grid{grid-template-columns:1fr;gap:18px;}.budget-steps{grid-template-columns:repeat(3,1fr);gap:16px;}}
